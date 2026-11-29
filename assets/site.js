@@ -14,6 +14,7 @@ var SITE = {
 };
 
 /* ---------- Аналитика ---------- */
+var PAGE = (function (p) { p = p.replace(/\/+$/, '') || '/'; return p === '/' || /\.html$/.test(p) ? p : p + '.html'; })(location.pathname);
 (function () {
   if (SITE.GA4_ID) {
     var s = document.createElement('script');
@@ -26,8 +27,10 @@ var SITE = {
     gtag('config', SITE.GA4_ID);
   }
   if (SITE.PIXEL_ID) {
+    // 30.11.2026: Netlify отдаёт страницы без .html (/medicina). Приводим адрес к виду из SITE.PIXELS,
+    // иначе нишевые страницы шлют события в пиксель главной.
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', SITE.PIXELS[location.pathname] || SITE.PIXEL_ID);
+    fbq('init', SITE.PIXELS[PAGE] || SITE.PIXEL_ID);
     fbq('track', 'PageView');
   }
 })();
@@ -56,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* Клик «Записаться на разбор» */
   document.querySelectorAll('a[href="#form"]').forEach(function (a) {
     a.addEventListener('click', function () {
-      track('cta_click', { name: 'ClickRazbor' }, { page: location.pathname });
+      track('cta_click', { name: 'ClickRazbor' }, { page: PAGE });
     });
   });
 
@@ -79,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
     ATTR_KEYS.forEach(function (k) { set(k, a[k]); });
     set('landing', a.landing);
     set('referrer', a.referrer);
-    set('page', location.pathname);
+    set('page', PAGE);
 
     btn.disabled = true;
     if (err) err.hidden = true;
@@ -99,7 +102,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!r.ok) throw new Error(r.status);
       form.querySelector('.form__body').hidden = true;
       done.hidden = false;
-      track('generate_lead', { name: 'Lead', std: true }, { page: location.pathname }, eventId);
+      track('generate_lead', { name: 'Lead', std: true }, { page: PAGE }, eventId);
       if (SITE.WHATSAPP) {
         var name = (form.querySelector('[name="name"]') || {}).value || '';
         var text = 'Здравствуйте! Я ' + name + ', оставил(а) заявку на разбор на сайте at leads.';
