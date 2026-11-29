@@ -10,6 +10,7 @@ var SITE = {
     '/rf-target.html': '1190781723620946'     // «at leads — РФ-таргет»
   },
   WHATSAPP: '996555525572', // номер только цифрами: после заявки кнопка «Перейти в WhatsApp»
+  THANKS_URL: '/spasibo.html', // спасибо-страница после заявки (пусто = остаёмся на странице)
   LEADS_URL: 'https://script.google.com/macros/s/AKfycby7v8TAu1KKwP-l9yCbSn2w6aFMQ8oh3Zg4FeasAY5yVMRxGPu_FlqTe-gwi8e3IQMX/exec' // Apps Script «leads»: Google Таблица + Telegram
 };
 
@@ -30,7 +31,10 @@ var PAGE = (function (p) { p = p.replace(/\/+$/, '') || '/'; return p === '/' ||
     // 30.11.2026: Netlify отдаёт страницы без .html (/medicina). Приводим адрес к виду из SITE.PIXELS,
     // иначе нишевые страницы шлют события в пиксель главной.
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', SITE.PIXELS[PAGE] || SITE.PIXEL_ID);
+    // 30.11.2026: спасибо-страница шлёт события в пиксель той страницы, где оставили заявку.
+    var PIXEL_PAGE = PAGE;
+    if (PAGE === '/spasibo.html') { try { PIXEL_PAGE = (JSON.parse(sessionStorage.getItem('atl_lead') || '{}').page) || PAGE; } catch (e) {} }
+    fbq('init', SITE.PIXELS[PIXEL_PAGE] || SITE.PIXEL_ID);
     fbq('track', 'PageView');
   }
 })();
@@ -103,11 +107,17 @@ document.addEventListener('DOMContentLoaded', function () {
       form.querySelector('.form__body').hidden = true;
       done.hidden = false;
       track('generate_lead', { name: 'Lead', std: true }, { page: PAGE }, eventId);
+      var name = ((form.querySelector('[name="name"]') || {}).value || '').trim();
       if (SITE.WHATSAPP) {
-        var name = (form.querySelector('[name="name"]') || {}).value || '';
-        var text = 'Здравствуйте! Я ' + name + ', оставил(а) заявку на разбор на сайте at leads.';
+        var text = 'Здравствуйте! Я пишу вам с сайта at leads' + (name ? '. Меня зовут ' + name + ', оставил(а)' : ', оставил(а)') + ' заявку на разбор.';
         var link = done.querySelector('[data-wa-link]');
         if (link) link.href = 'https://wa.me/' + SITE.WHATSAPP + '?text=' + encodeURIComponent(text);
+      }
+      // 30.11.2026: после заявки — спасибо-страница, оттуда редирект в WhatsApp. Имя передаём через sessionStorage, не в адресе.
+      // Пауза, чтобы события Lead успели уйти в GA4 и Meta.
+      if (SITE.THANKS_URL) {
+        try { sessionStorage.setItem('atl_lead', JSON.stringify({ name: name, page: PAGE })); } catch (e) {}
+        setTimeout(function () { location.href = SITE.THANKS_URL; }, 700);
       }
     }).catch(function () {
       btn.disabled = false;
