@@ -9,7 +9,8 @@ var SITE = {
     '/medicina.html': '1140470378908940',     // «at leads — Медицина»
     '/rf-target.html': '1190781723620946'     // «at leads — РФ-таргет»
   },
-  WHATSAPP: '996555525572', // номер только цифрами: после заявки кнопка «Перейти в WhatsApp»
+  TELEGRAM: 'atai_asanov', // ник без @: после заявки открываем личку Атая с готовым сообщением (24.12.2026)
+  WHATSAPP: '996555525572', // запасной канал на спасибо-странице для тех, у кого нет Telegram
   THANKS_URL: '/spasibo.html', // спасибо-страница после заявки (пусто = остаёмся на странице)
   LEADS_URL: 'https://script.google.com/macros/s/AKfycby7v8TAu1KKwP-l9yCbSn2w6aFMQ8oh3Zg4FeasAY5yVMRxGPu_FlqTe-gwi8e3IQMX/exec' // Apps Script «leads»: Google Таблица + Telegram
 };
@@ -43,6 +44,14 @@ function track(ga, fb, params, eventId) {
   try { if (window.gtag) gtag('event', ga, params || {}); } catch (e) {}
   try { if (window.fbq) fbq(fb.std ? 'track' : 'trackCustom', fb.name, params || {}, eventId ? { eventID: eventId } : undefined); } catch (e) {}
 }
+// Готовое сообщение, с которым человек попадает в личку. Отправляет его он сам.
+function leadText(lead) {
+  var cut = function (v) { return String(v || '').trim().replace(/\s+/g, ' ').slice(0, 100); };
+  var name = cut(lead && lead.name), sphere = cut(lead && lead.sphere);
+  return 'Здравствуйте, Атай! Хочу записаться на разбор.' +
+    (name ? '\nМеня зовут: ' + name : '') + (sphere ? '\nСфера бизнеса: ' + sphere : '');
+}
+function telegramUrl(lead) { return 'https://t.me/' + SITE.TELEGRAM + '?text=' + encodeURIComponent(leadText(lead)); }
 function cookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
 
 /* ---------- UTM: запоминаем первый вход в сессии ---------- */
@@ -73,11 +82,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var err = form.querySelector('.form__err');
   var btn = form.querySelector('button[type="submit"]');
 
-  if (SITE.WHATSAPP) {
-    form.querySelectorAll('[data-wa-off]').forEach(function (el) { el.hidden = true; });
-    form.querySelectorAll('[data-wa-on]').forEach(function (el) { el.hidden = false; });
-  }
-
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
@@ -99,24 +103,24 @@ document.addEventListener('DOMContentLoaded', function () {
     var body = params.toString();
     var send = SITE.LEADS_URL
       // Apps Script: ответ непрозрачный (no-cors), поэтому успехом считаем доставку запроса.
-      ? fetch(SITE.LEADS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+      ? fetch(SITE.LEADS_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
           .then(function () { return { ok: true }; })
       : fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body });
-    send.then(function (r) {
+    // Скрипт заявок отвечает несколько секунд. Ждём не больше 1,2 с: запрос с keepalive дойдёт и после перехода.
+    var wait = new Promise(function (ok) { setTimeout(function () { ok({ ok: true }); }, 1200); });
+    Promise.race([send, wait]).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       form.querySelector('.form__body').hidden = true;
       done.hidden = false;
       track('generate_lead', { name: 'Lead', std: true }, { page: PAGE }, eventId);
-      var name = ((form.querySelector('[name="name"]') || {}).value || '').trim();
-      if (SITE.WHATSAPP) {
-        var text = 'Здравствуйте! Я пишу вам с сайта at leads' + (name ? '. Меня зовут ' + name + ', оставил(а)' : ', оставил(а)') + ' заявку на разбор.';
-        var link = done.querySelector('[data-wa-link]');
-        if (link) link.href = 'https://wa.me/' + SITE.WHATSAPP + '?text=' + encodeURIComponent(text);
-      }
-      // 30.11.2026: после заявки — спасибо-страница, оттуда редирект в WhatsApp. Имя передаём через sessionStorage, не в адресе.
+      var val = function (n) { return ((form.querySelector('[name="' + n + '"]') || {}).value || '').trim(); };
+      var lead = { name: val('name'), sphere: val('sphere'), page: PAGE };
+      var link = done.querySelector('[data-tg-link]');
+      if (link) link.href = telegramUrl(lead);
+      // После заявки — спасибо-страница, она сразу открывает Telegram. Данные передаём через sessionStorage, не в адресе.
       // Пауза, чтобы события Lead успели уйти в GA4 и Meta.
       if (SITE.THANKS_URL) {
-        try { sessionStorage.setItem('atl_lead', JSON.stringify({ name: name, page: PAGE })); } catch (e) {}
+        try { sessionStorage.setItem('atl_lead', JSON.stringify(lead)); } catch (e) {}
         setTimeout(function () { location.href = SITE.THANKS_URL; }, 700);
       }
     }).catch(function () {
