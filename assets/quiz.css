@@ -1,0 +1,21 @@
+/* Форма-квиз v4 (29.12.2026): вопросы с кнопками, затем контакты и переход в WhatsApp. */
+.quiz__bar { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.quiz__bar i { display: block; height: 100%; width: 25%; border-radius: 4px; background: var(--btn); transition: width .3s ease; }
+.quiz__count { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.quiz__q { margin: 6px 0 18px; font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; color: var(--text); outline: none; }
+.quiz__opts { display: grid; gap: 10px; }
+.quiz__opt { width: 100%; min-height: 54px; padding: 12px 18px; border: 0; border-radius: 14px; background: rgba(255,255,255,.05); box-shadow: 0 0 0 1px var(--line) inset; color: var(--text); font: inherit; font-size: 16px; line-height: 1.3; text-align: left; cursor: pointer; transition: box-shadow .15s ease, background .15s ease; }
+@media (hover: hover) { .quiz__opt:hover { background: rgba(255,255,255,.09); box-shadow: 0 0 0 1.5px var(--btn) inset; } }
+.quiz__opt.is-on { box-shadow: 0 0 0 2px var(--btn) inset; }
+.quiz__opt:focus-visible, .quiz__prev:focus-visible, .form .btn--wa:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.quiz__prev { display: block; min-height: 44px; margin-top: 10px; padding: 0 4px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; }
+.quiz__prev:hover { color: var(--text); }
+.form .btn--wa { background: #25d366; color: #04150b; box-shadow: 0 10px 30px -8px rgba(37,211,102,.5); }
+.form .btn--wa svg { width: 20px; height: 20px; }
+@media (max-width: 760px) {
+  .quiz__q { font-size: 20px; margin-bottom: 14px; }
+  .quiz__opts { gap: 8px; }
+  .quiz__opt { min-height: 50px; }
+}
+/* Размытие формы внутри окна давало квадратные углы снизу. */
+.modal .form { backdrop-filter: none; -webkit-backdrop-filter: none; }

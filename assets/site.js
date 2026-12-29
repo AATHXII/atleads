@@ -9,9 +9,8 @@ var SITE = {
     '/medicina.html': '1140470378908940',     // «at leads — Медицина»
     '/rf-target.html': '1190781723620946'     // «at leads — РФ-таргет»
   },
-  TELEGRAM: 'atai_asanov', // ник без @: после заявки открываем личку Атая с готовым сообщением (24.12.2026)
-  WHATSAPP: '996555525572', // запасной канал на спасибо-странице для тех, у кого нет Telegram
-  THANKS_URL: '/spasibo.html', // спасибо-страница после заявки (пусто = остаёмся на странице)
+  TELEGRAM: 'atai_asanov', // ник без @: для старой спасибо-страницы, форма её больше не открывает (29.12.2026)
+  WHATSAPP: '996555525572', // после формы сразу открываем этот чат с готовым сообщением (29.12.2026)
   LEADS_URL: 'https://script.google.com/macros/s/AKfycby7v8TAu1KKwP-l9yCbSn2w6aFMQ8oh3Zg4FeasAY5yVMRxGPu_FlqTe-gwi8e3IQMX/exec' // Apps Script «leads»: Google Таблица + Telegram
 };
 
@@ -68,6 +67,29 @@ var ATTR_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm
   window.ATL_ATTR = saved;
 })();
 
+/* ---------- Вопросы квиза (29.12.2026). Ответы попадают в сообщение WhatsApp, Таблицу и Telegram ---------- */
+var BUDGET_USD = ['До 5 000 $', 'От 5 000 до 10 000 $', 'От 10 000 до 20 000 $', 'От 20 000 $', 'Пока не знаю'];
+var BUDGET_RUB = ['До 400 000 ₽', 'От 400 000 до 800 000 ₽', 'От 800 000 до 1,6 млн ₽', 'От 1,6 млн ₽', 'Пока не знаю'];
+var OTHER = 'Другое, расскажу в переписке';
+function quizSteps(spheres, requests, budgets) {
+  return [
+    { key: 'sphere', label: 'Проект', q: 'Какой у вас проект?', opts: spheres },
+    { key: 'request', label: 'Запрос', q: 'Что сейчас нужно решить?', opts: requests },
+    { key: 'budget', label: 'Рекламный бюджет в месяц', q: 'Какой рекламный бюджет в месяц?', opts: budgets }
+  ];
+}
+var SPHERES = ['Онлайн-школа', 'Эксперт или наставник', 'Консалтинг или услуги', 'IT, SaaS или AI-проект', 'Другое'];
+var QUIZ = {
+  '/': quizSteps(SPHERES,
+    ['Нужно больше заявок', 'Заявки есть, продаж мало', 'Реклама не окупается', 'Запустить рекламу с нуля', OTHER], BUDGET_USD),
+  '/rf-target.html': quizSteps(SPHERES,
+    ['Запустить рекламу на Россию', 'Нужно больше заявок из России', 'Заявки есть, продаж мало', 'Реклама не окупается', OTHER], BUDGET_RUB),
+  '/medicina.html': quizSteps(['Стоматология', 'Хирургия', 'Эстетическая клиника', 'Восстановительная клиника', 'Многопрофильная клиника', 'Другое'],
+    ['Нужно больше пациентов', 'Заявки есть, пациентов мало', 'Реклама не окупается', 'Запустить рекламу с нуля', OTHER], BUDGET_USD),
+  '/nedvizhimost.html': quizSteps(['Застройщик', 'Строительная компания', 'Недвижимость в Дубае', 'Другое'],
+    ['Нужно больше заявок', 'Заявки есть, сделок мало', 'Реклама не окупается', 'Запустить рекламу с нуля', OTHER], BUDGET_USD)
+};
+
 document.addEventListener('DOMContentLoaded', function () {
   /* Клик «Записаться на разбор» */
   document.querySelectorAll('a[href="#form"]').forEach(function (a) {
@@ -77,56 +99,113 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   var form = document.getElementById('lead');
-  if (!form) return;
+  var send = form && form.querySelector('[data-wa-send]');
+  if (!send) return;
+  var field = function (n) { return form.querySelector('[name="' + n + '"]'); };
   var done = form.querySelector('.form__done');
-  var err = form.querySelector('.form__err');
-  var btn = form.querySelector('button[type="submit"]');
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    var a = window.ATL_ATTR || {};
-    var set = function (n, v) { var i = form.querySelector('[name="' + n + '"]'); if (i) i.value = v || ''; };
+  /* Квиз: вопросы с кнопками, последний шаг — контакты. Без JS видны только контакты. */
+  var quiz = document.getElementById('quiz'), contacts = form.querySelector('.quiz__contacts');
+  var steps = QUIZ[PAGE] || QUIZ['/'], answers = {}, step = 0, total = steps.length + 1;
+  function el(tag, cls, text) { var n = document.createElement(tag); n.className = cls; if (text) n.textContent = text; return n; }
+  function render(focus) {
+    var last = step === steps.length, s = steps[step];
+    quiz.textContent = '';
+    var bar = el('div', 'quiz__bar'), fill = document.createElement('i');
+    fill.style.width = (step + 1) / total * 100 + '%';
+    bar.appendChild(fill);
+    var q = el('h3', 'quiz__q', last ? 'Куда вам написать?' : s.q);
+    q.tabIndex = -1;
+    quiz.append(bar, el('p', 'quiz__count', 'Шаг ' + (step + 1) + ' из ' + total), q);
+    if (!last) {
+      var opts = el('div', 'quiz__opts');
+      s.opts.forEach(function (o) {
+        var b = el('button', 'quiz__opt' + (answers[s.key] === o ? ' is-on' : ''), o);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          answers[s.key] = o;
+          try { if (window.gtag) gtag('event', 'quiz_step', { page: PAGE, step: step + 1, question: s.key, answer: o }); } catch (e) {}
+          step++; render(true);
+        });
+        opts.appendChild(b);
+      });
+      quiz.appendChild(opts);
+      if (step) {
+        var prev = el('button', 'quiz__prev', '← Назад');
+        prev.type = 'button';
+        prev.addEventListener('click', back);
+        quiz.appendChild(prev);
+      }
+    }
+    contacts.hidden = !last;
+    if (focus) { q.focus({ preventScroll: true }); var m = form.closest('dialog'); if (m) m.scrollTop = 0; }
+  }
+  function back() { step--; render(true); }
+  form.querySelector('[data-prev]').hidden = false;
+  form.querySelector('[data-prev]').addEventListener('click', back);
+  quiz.hidden = false;
+  render(false);
+
+  /* Готовое сообщение: ответы квиза и контакты. Отправляет его сам человек. */
+  function waUrl() {
+    var cut = function (v) { return String(v || '').trim().replace(/\s+/g, ' ').slice(0, 200); };
+    var lines = ['Здравствуйте, Атай! Хочу записаться на разбор.', ''];
+    steps.forEach(function (s) { if (answers[s.key]) lines.push(s.label + ': ' + answers[s.key]); });
+    var site = cut(form.querySelector('[data-site]').value), name = cut(field('name').value);
+    if (site) lines.push('Сайт или соцсети: ' + site);
+    if (name) lines.push('Меня зовут: ' + name);
+    return 'https://wa.me/' + SITE.WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
+  }
+  var phone = field('contact');
+  function check() {
+    var digits = phone.value.replace(/\D/g, '').length;
+    phone.setCustomValidity(phone.value.trim() && (digits < 10 || digits > 15) ? 'Введите номер WhatsApp с кодом страны' : '');
+    field('name').setCustomValidity(field('name').value && !field('name').value.trim() ? 'Напишите имя' : '');
+    return form.checkValidity();
+  }
+  phone.addEventListener('input', function () { phone.setCustomValidity(''); });
+  // Чат открывает сама ссылка, без паузы и location.href: так телефон надёжнее открывает приложение WhatsApp.
+  // На компьютере — в новой вкладке, чтобы сайт остался открытым.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) send.target = '_blank';
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  form.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.matches('.input')) { e.preventDefault(); send.click(); }
+  });
+  send.addEventListener('click', function (e) {
+    if (!check()) { e.preventDefault(); form.reportValidity(); return; }
+    if (form.dataset.sent) return;
+    form.dataset.sent = '1';
+    var url = waUrl(), a = window.ATL_ATTR || {};
+    send.href = url;
+    form.querySelector('[data-wa-link]').href = url;
+
+    var set = function (n, v) { var i = field(n); if (i) i.value = v || ''; };
     ATTR_KEYS.forEach(function (k) { set(k, a[k]); });
     set('landing', a.landing);
     set('referrer', a.referrer);
     set('page', PAGE);
+    // В Таблице нет столбца для сайта, поэтому дописываем его к запросу.
+    var site = form.querySelector('[data-site]').value.trim();
+    set('sphere', answers.sphere);
+    set('budget', answers.budget);
+    set('request', [answers.request, site && 'Сайт: ' + site].filter(Boolean).join('. '));
 
-    btn.disabled = true;
-    if (err) err.hidden = true;
     // Conversions API: один ID события для браузера и сервера (без дублей), куки Meta и браузер посетителя
     var eventId = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
-    var fbc = cookie('_fbc') || (a.fbclid ? 'fb.1.' + Date.now() + '.' + a.fbclid : '');
     var params = new URLSearchParams(new FormData(form));
-    params.set('event_id', eventId); params.set('fbp', cookie('_fbp')); params.set('fbc', fbc);
+    params.set('event_id', eventId); params.set('fbp', cookie('_fbp'));
+    params.set('fbc', cookie('_fbc') || (a.fbclid ? 'fb.1.' + Date.now() + '.' + a.fbclid : ''));
     params.set('ua', navigator.userAgent); params.set('url', location.href.split('#')[0]);
-    var body = params.toString();
-    var send = SITE.LEADS_URL
-      // Apps Script: ответ непрозрачный (no-cors), поэтому успехом считаем доставку запроса.
-      ? fetch(SITE.LEADS_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
-          .then(function () { return { ok: true }; })
-      : fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body });
-    // Скрипт заявок отвечает несколько секунд. Ждём не больше 1,2 с: запрос с keepalive дойдёт и после перехода.
-    var wait = new Promise(function (ok) { setTimeout(function () { ok({ ok: true }); }, 1200); });
-    Promise.race([send, wait]).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
+    // keepalive: запрос дойдёт и после ухода в WhatsApp
+    fetch(SITE.LEADS_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: params.toString() }).catch(function () {});
+    track('generate_lead', { name: 'Lead', std: true }, { page: PAGE }, eventId);
+
+    // Прячем форму после того, как браузер начал переход по ссылке
+    setTimeout(function () {
       form.querySelector('.form__body').hidden = true;
       done.hidden = false;
-      track('generate_lead', { name: 'Lead', std: true }, { page: PAGE }, eventId);
-      var val = function (n) { return ((form.querySelector('[name="' + n + '"]') || {}).value || '').trim(); };
-      var lead = { name: val('name'), sphere: val('sphere'), page: PAGE };
-      var link = done.querySelector('[data-tg-link]');
-      if (link) link.href = telegramUrl(lead);
-      // После заявки — спасибо-страница, она сразу открывает Telegram. Данные передаём через sessionStorage, не в адресе.
-      // Пауза, чтобы события Lead успели уйти в GA4 и Meta.
-      if (SITE.THANKS_URL) {
-        try { sessionStorage.setItem('atl_lead', JSON.stringify(lead)); } catch (e) {}
-        setTimeout(function () { location.href = SITE.THANKS_URL; }, 700);
-      }
-    }).catch(function () {
-      btn.disabled = false;
-      if (err) err.hidden = false;
-    });
+    }, 300);
   });
 });
 

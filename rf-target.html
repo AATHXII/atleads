@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#05070D">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://atleads.pro/#org", "name": "at leads", "url": "https://atleads.pro/", "logo": "https://atleads.pro/assets/logo-512.png", "image": "https://atleads.pro/assets/og.jpg", "founder": {"@type": "Person", "name": "Атай Асанов"}}, {"@type": "WebPage", "@id": "https://atleads.pro/rf-target.html#page", "url": "https://atleads.pro/rf-target.html", "name": "Реклама в Meta Ads на аудиторию в России в 2026 году | at leads", "description": "Приводим клиентов из России через Meta Ads в 2026 году: рекламные аккаунты, пополнение, запуск и сопровождение рекламы в Instagram и Facebook.", "inLanguage": "ru", "isPartOf": {"@id": "https://atleads.pro/#org"}}]}</script>
-<script src="assets/site.js?v=c66c8057" defer></script>
+<script src="assets/site.js?v=48dd10a9" defer></script>
 <style>[hidden] { display: none !important; } .form__err { margin-top: 12px; font-size: 14px; color: #ff6b6b; }</style>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1538,6 +1538,7 @@ html:not([data-hero]) .hero { min-height: clamp(880px, 100svh, 1080px) !importan
   html:not([data-hero]) .hero .hero__content{padding-top:84px !important;padding-bottom:36px !important}
 }
 </style>
+<link rel="stylesheet" href="assets/quiz.css?v=48dd10a9">
 </head>
 <body>
 
@@ -1815,16 +1816,22 @@ html:not([data-hero]) .hero { min-height: clamp(880px, 100svh, 1080px) !importan
         <input type="hidden" name="utm_term">
         <input type="hidden" name="fbclid">
         <input type="hidden" name="gclid">
+        <input type="hidden" name="sphere">
+        <input type="hidden" name="request">
+        <input type="hidden" name="budget">
         <div class="form__body">
-          <label class="field"><span>Имя</span><input class="input" name="name" autocomplete="name" required placeholder="Как к вам обращаться"></label>
-          <label class="field"><span>Telegram или телефон</span><input class="input" name="contact" autocomplete="tel" inputmode="text" required placeholder="@username или +7 900 000 00 00"></label>
-          <label class="field"><span>Сфера бизнеса</span><input class="input" name="sphere" required placeholder="Например, онлайн-школа или клиника"></label>
-          <label class="consent"><input type="checkbox" name="consent" required><i><svg><use href="#i-check"/></svg></i>Я согласен на обработку персональных данных</label>
-          <button class="btn btn--primary" type="submit">Записаться на разбор<svg><use href="#i-arrow"/></svg></button>
-          <p class="form__consent">Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="privacy.html" target="_blank" rel="noopener">политикой обработки данных</a>.</p>
-          <p class="form__err" hidden>Не получилось отправить заявку. Проверьте интернет и попробуйте ещё раз.</p>
+          <div class="quiz" id="quiz" hidden></div>
+          <div class="quiz__contacts">
+            <label class="field"><span>Имя</span><input class="input" name="name" autocomplete="name" required placeholder="Как к вам обращаться"></label>
+            <label class="field"><span>Номер WhatsApp</span><input class="input" name="contact" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7 900 000 00 00"></label>
+            <label class="field"><span>Сайт или соцсети проекта <i>(необязательно)</i></span><input class="input" data-site autocomplete="off" autocapitalize="none" placeholder="Ссылка или @username"></label>
+            <label class="consent"><input type="checkbox" name="consent" required><i><svg><use href="#i-check"/></svg></i>Я согласен на обработку персональных данных</label>
+            <a class="btn btn--wa" data-wa-send href="https://wa.me/996555525572" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.9 21.1l4.5-1.2A9.2 9.2 0 1 0 12 2.8z"/><path fill="currentColor" d="M8.7 7.5c.2-.4.5-.4.7-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.6 2 2.6 2.5.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.4 0 .3 0 1.2-.6 1.7-.6.5-1.4.8-2.3.6-1.9-.4-4.6-2.6-5.5-4.6-.6-1.3-.3-2.4.2-3.1z"/></svg>Продолжить в WhatsApp</a>
+            <p class="form__consent">Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="privacy.html" target="_blank" rel="noopener">политикой обработки данных</a>.</p>
+            <button class="quiz__prev" type="button" data-prev hidden>← Назад</button>
+          </div>
         </div>
-        <div class="form__done" hidden><span class="pill__dot"></span><div><p>Заявка у нас. Продолжим в Telegram: обсудим ваш запрос и время разбора.</p><a class="btn btn--primary" data-tg-link href="https://t.me/atai_asanov" target="_blank" rel="noopener" style="margin-top:20px">Перейти в Telegram<svg><use href="#i-arrow"/></svg></a></div></div>
+        <div class="form__done" hidden><span class="pill__dot"></span><div><p>Заявка у нас. Сообщение для WhatsApp готово: осталось нажать «Отправить» в чате.</p><a class="btn btn--wa" data-wa-link href="https://wa.me/996555525572" rel="noopener" style="margin-top:20px"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.9 21.1l4.5-1.2A9.2 9.2 0 1 0 12 2.8z"/><path fill="currentColor" d="M8.7 7.5c.2-.4.5-.4.7-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.6 2 2.6 2.5.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.4 0 .3 0 1.2-.6 1.7-.6.5-1.4.8-2.3.6-1.9-.4-4.6-2.6-5.5-4.6-.6-1.3-.3-2.4.2-3.1z"/></svg>Открыть WhatsApp</a></div></div>
       </form>
   </div>
 </dialog>
