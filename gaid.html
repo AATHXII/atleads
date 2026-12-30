@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как окупать рекламу 10Х: гайд | at leads</title>
+<meta name="description" content="Гайд Атая Асанова: экономика, причина покупки, оффер, путь до оплаты, креативы, запуск, аналитика и масштаб. С калькулятором цены заявки для 10Х.">
+<link rel="canonical" href="https://atleads.pro/gaid.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="at leads">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Как окупать рекламу 10Х">
+<meta property="og:description" content="Восемь глав, калькулятор цены заявки и чек-лист перед запуском.">
+<meta property="og:url" content="https://atleads.pro/gaid.html">
+<meta property="og:image" content="https://atleads.pro/assets/gaid/og-10x.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E9E8EE">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="assets/site.js?v=48dd10a9" defer></script>
+<link rel="stylesheet" href="assets/quiz.css?v=48dd10a9">
+<style>
+/* Мир роликов CPL и CPA: светлая студия, чёрные плиты, кобальт, красный только для «выше потолка». */
+:root {
+  --paper: #e9e8ee; --plate: #ffffff; --slab: #0b0d12; --slab-2: #171a22;
+  --ink: #07090f; --ink-2: #474a57; --rule: rgba(7,9,15,.14);
+  --cobalt: #1a44c2; --cobalt-l: #8ea9ff; --stop: #c4202c; --stop-l: #ff8a8f;
+  --font: 'Inter Tight','Inter',system-ui,-apple-system,sans-serif; --mono: 'JetBrains Mono',ui-monospace,monospace;
+}
+*,*::before,*::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--cobalt); text-underline-offset: 3px; }
+p, ul, ol, h1, h2, h3, figure, table { margin: 0; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; }
+.logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); font-weight: 600; font-size: 20px; letter-spacing: -.035em; text-decoration: none; }
+.logo svg { width: 32px; height: 32px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--cobalt); color: #fff; font: 600 17px/1.2 var(--font); text-decoration: none; cursor: pointer; transition: background .2s ease; }
+.btn:hover { background: #12329a; }
+.btn svg { width: 18px; height: 18px; }
+.btn--small { min-height: 44px; padding: 0 20px; font-size: 15px; background: var(--ink); }
+.btn--white { background: #fff; color: var(--ink); }
+.btn--white:hover { background: #dfe5fb; }
+
+.hero { padding: 36px 0 72px; }
+h1 span { color: var(--cobalt); white-space: nowrap; }
+h1 { font-size: clamp(44px, 8vw, 96px); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; text-wrap: balance; }
+.hero__lead { margin-top: 24px; max-width: 32em; font-size: 20px; line-height: 1.5; color: var(--ink-2); }
+.hero__meta { margin-top: 28px; display: flex; align-items: center; gap: 14px; font-size: 16px; line-height: 1.35; }
+.hero__meta img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; }
+.hero__meta span { color: var(--ink-2); display: block; }
+.hero .hero__img { width: 100%; margin-top: 40px; border-radius: 28px; }
+
+.layout { display: grid; grid-template-columns: 230px minmax(0, 760px); gap: 72px; align-items: start; }
+.toc { position: sticky; top: 24px; }
+.toc summary { list-style: none; font-weight: 600; font-size: 16px; margin-bottom: 10px; }
+.toc summary::-webkit-details-marker { display: none; }
+.toc ol { list-style: none; padding: 0; border-left: 2px solid var(--rule); }
+.toc a { display: block; padding: 7px 0 7px 16px; margin-left: -2px; border-left: 2px solid transparent; font-size: 15px; line-height: 1.35; color: var(--ink-2); text-decoration: none; }
+.toc a:hover { color: var(--ink); }
+.toc a.on { color: var(--cobalt); border-color: var(--cobalt); font-weight: 600; }
+
+.step { padding-bottom: 88px; scroll-margin-top: 24px; }
+.step__n { display: grid; place-items: center; width: 52px; height: 60px; border-radius: 10px; background: var(--slab); color: var(--cobalt-l); font-weight: 700; font-size: 28px; letter-spacing: -.03em; }
+h2 { margin-top: 18px; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.08; letter-spacing: -.035em; font-weight: 700; text-wrap: balance; }
+h3 { margin-top: 40px; font-size: 22px; line-height: 1.25; letter-spacing: -.02em; font-weight: 600; }
+.step > p { margin-top: 18px; text-wrap: pretty; }
+.step > p.lead { font-size: 21px; line-height: 1.5; }
+.list { margin-top: 18px; padding: 0; list-style: none; }
+.list li { position: relative; padding: 12px 0 12px 30px; border-top: 1px solid var(--rule); }
+.list li:last-child { border-bottom: 1px solid var(--rule); }
+.list li::before { content: ''; position: absolute; left: 4px; top: 22px; width: 9px; height: 9px; border-radius: 50%; background: var(--cobalt); }
+ol.list { counter-reset: n; }
+ol.list li::before { counter-increment: n; content: counter(n); background: none; width: auto; height: auto; left: 2px; top: 12px; color: var(--cobalt); font-weight: 700; }
+
+figure { margin-top: 32px; }
+figure img { width: 100%; border-radius: 20px; }
+figure.shot img { border: 1px solid var(--rule); }
+figcaption { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.slab { margin-top: 32px; padding: 32px; border-radius: 20px; background: var(--slab); color: #fff; }
+.formula { font-size: clamp(21px, 2.6vw, 28px); line-height: 1.3; font-weight: 600; letter-spacing: -.02em; }
+.formula b { color: var(--cobalt-l); font-weight: 600; }
+.slab p:not(.formula) { margin-top: 12px; color: #c3c7d4; font-size: 17px; }
+
+.calc { margin-top: 32px; border-radius: 20px; background: var(--slab); color: #fff; overflow: hidden; }
+.calc__in { padding: 32px 32px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+.calc__t { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 600; font-size: 22px; letter-spacing: -.02em; }
+.calc label { font-size: 15px; line-height: 1.35; color: #c3c7d4; display: flex; flex-direction: column; justify-content: space-between; }
+.calc input, .calc select { display: block; width: 100%; height: 52px; margin-top: 8px; padding: 0 16px; border: 1px solid #3a4050; border-radius: 12px; background: var(--slab-2); color: #fff; font: 500 20px var(--font); font-variant-numeric: tabular-nums; }
+.calc select { width: 76px; height: 44px; margin: 0; font-size: 17px; }
+.calc :focus-visible { outline-color: var(--cobalt-l); }
+.calc__out { padding: 24px 32px 32px; }
+.calc__big { display: flex; flex-wrap: wrap; gap: 8px 48px; }
+.calc__big div { font-size: 15px; color: #c3c7d4; }
+.calc__big strong { display: block; font-size: clamp(38px, 6vw, 56px); line-height: 1.1; letter-spacing: -.04em; color: #fff; font-variant-numeric: tabular-nums; }
+.calc__big div:nth-child(2) strong { color: var(--cobalt-l); }
+.ruler s { position: absolute; top: -8px; bottom: -8px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--cobalt-l); }
+.ruler s::after { content: '10Х'; position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); font-size: 14px; color: var(--cobalt-l); }
+.ruler { position: relative; height: 12px; margin: 52px 0 40px; border-radius: 6px; background: #2a2f3b; }
+.ruler i { position: absolute; inset: 0 auto 0 0; border-radius: 6px 0 0 6px; background: #3f66e6; }
+.ruler u { position: absolute; top: -8px; bottom: -8px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--stop-l); }
+.ruler u::after { content: 'потолок'; position: absolute; top: 32px; left: 50%; transform: translateX(-50%); font-size: 14px; color: var(--stop-l); }
+.ruler b { position: absolute; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: #fff; border: 6px solid #3f66e6; }
+.ruler.over b { border-color: #e23a46; }
+.calc__v { min-height: 3.1em; font-size: 18px; line-height: 1.5; color: #fff; }
+
+.tbl { margin-top: 28px; overflow-x: auto; border-radius: 16px; background: var(--plate); }
+table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+th { text-align: left; font-weight: 600; font-size: 15px; color: var(--ink-2); }
+th, td { padding: 14px 18px; vertical-align: top; border-bottom: 1px solid var(--rule); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; }
+.num td:not(:first-child), .num th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.good { color: var(--cobalt); font-weight: 600; }
+.bad { color: var(--stop); font-weight: 600; }
+.sheet table { min-width: 640px; font-size: 15px; }
+.sheet th { background: #dfe3f3; color: var(--ink); }
+.sheet td, .sheet th { border-right: 1px solid var(--rule); padding: 10px 14px; white-space: nowrap; }
+.sheet td:first-child { font-weight: 400; }
+.cap { margin-top: 12px !important; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+
+.swap { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; border-radius: 16px; overflow: hidden; }
+.swap div { padding: 24px; background: #d6d4de; }
+.swap div + div { background: var(--cobalt); color: #fff; }
+.swap small { display: block; margin-bottom: 8px; font-size: 15px; }
+.swap p { font-weight: 600; font-size: 19px; line-height: 1.35; }
+
+.paths { margin-top: 28px; display: grid; gap: 12px; }
+.path { padding: 22px 24px; border-radius: 16px; background: var(--plate); }
+.path p { font-weight: 600; }
+.path ul { display: flex; flex-wrap: wrap; gap: 8px 34px; margin-top: 12px; padding: 0; list-style: none; }
+.path li { position: relative; padding: 8px 14px; border-radius: 10px; background: var(--slab); color: #fff; font-size: 16px; line-height: 1.3; }
+.path li + li::before { content: ''; position: absolute; left: -23px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border: solid var(--cobalt); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
+.path li.hl { background: var(--cobalt); }
+
+.tree { margin-top: 28px; padding: 24px; border-radius: 16px; background: var(--plate); }
+.tree__c { padding: 14px 18px; border-radius: 10px; background: var(--slab); color: #fff; font-weight: 600; }
+.tree__g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.tree__g div { padding: 14px 16px; border-radius: 10px; border: 2px solid var(--cobalt); font-size: 15px; line-height: 1.4; }
+.tree__g b { display: block; font-size: 16px; }
+
+.code { margin-top: 20px; padding: 18px 20px; border-radius: 14px; background: var(--slab); color: #fff; }
+.code code { display: block; font: 400 15px/1.6 var(--mono); overflow-wrap: anywhere; }
+.code button { margin-top: 14px; min-height: 44px; padding: 0 18px; border: 1px solid #4a5163; border-radius: 999px; background: none; color: #fff; font: 500 15px var(--font); cursor: pointer; }
+.code button:hover { background: var(--slab-2); }
+
+.check { margin-top: 24px; padding: 0; list-style: none; }
+.check label { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--rule); cursor: pointer; line-height: 1.45; }
+.check input { flex: 0 0 24px; width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--cobalt); }
+.check input:checked + span { color: var(--ink-2); text-decoration: line-through; text-decoration-thickness: 1px; }
+
+.end { padding: 72px 0; background: var(--slab); color: #fff; }
+.end__in { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; }
+.end h2 { margin: 0; }
+.end p { margin-top: 18px; max-width: 34em; color: #c3c7d4; }
+.end .btn { margin-top: 28px; }
+.end__logo { display: flex; align-items: center; justify-content: flex-end; gap: 22px; font-weight: 600; font-size: clamp(46px, 6vw, 76px); line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.end__logo svg { width: 1.15em; height: 1.15em; flex: none; }
+.foot { background: var(--slab); color: #a6abba; border-top: 1px solid #262b36; font-size: 15px; }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-top: 20px; padding-bottom: 28px; }
+.foot a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Окно формы: разметка и вид с главной страницы */
+.modal { --bg-2:#060b19; --bg-3:#0a1226; --text:#eef3ff; --muted:rgba(238,243,255,.7); --dim:rgba(238,243,255,.56); --line:rgba(238,243,255,.14); --btn:#1f6bff; --btn-ink:#fff;
+  border: 0; padding: 0; background: transparent; color: var(--text); width: min(560px, calc(100% - 32px)); max-width: none; max-height: calc(100svh - 32px); overflow: auto; overscroll-behavior: contain; font-size: 17px; line-height: 1.5; }
+.modal::backdrop { background: rgba(2,4,10,.72); }
+html:has(.modal[open]) { overflow: hidden; }
+.modal__panel { border-radius: 32px; background: linear-gradient(180deg, var(--bg-3), var(--bg-2)); box-shadow: 0 0 0 1px var(--line) inset; }
+.modal__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 32px 36px 0; }
+.modal__t { font-weight: 600; font-size: 30px; line-height: 1.1; letter-spacing: -.04em; }
+.modal__sub { margin-top: 8px; font-size: 15px; color: var(--muted); }
+.modal__x { flex: 0 0 44px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(238,243,255,.08); color: var(--text); display: grid; place-items: center; cursor: pointer; }
+.modal__x svg { width: 16px; height: 16px; }
+.modal .form { padding: 24px 36px 36px; }
+.modal h3 { margin: 6px 0 18px; }
+.modal .quiz__q:focus-visible { outline: none; }
+.modal :focus-visible { outline-color: #8ea9ff; }
+.field { display: block; margin-bottom: 14px; }
+.field span { display: block; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.field span i { font-style: normal; color: var(--dim); }
+.input { width: 100%; height: 56px; border-radius: 14px; border: 0; background: rgba(255,255,255,.05); box-shadow: 0 0 0 1px var(--line) inset; padding: 0 18px; color: var(--text); font: inherit; font-size: 16px; }
+.input::placeholder { color: var(--dim); }
+.consent { display: flex; gap: 12px; align-items: center; font-size: 14px; color: var(--muted); margin: 18px 0 24px; cursor: pointer; }
+.consent input { position: absolute; opacity: 0; pointer-events: none; }
+.consent i { flex: 0 0 22px; height: 22px; border-radius: 7px; box-shadow: 0 0 0 1.5px var(--dim) inset; display: grid; place-items: center; }
+.consent i svg { width: 12px; height: 12px; opacity: 0; color: #fff; }
+.consent:has(input:checked) i { background: var(--btn); box-shadow: none; }
+.consent:has(input:checked) i svg { opacity: 1; }
+.consent:has(input:focus-visible) i { outline: 2px solid var(--text); outline-offset: 2px; }
+.form .btn { width: 100%; }
+.form__consent { margin-top: 14px; font-size: 13px; line-height: 1.4; color: var(--dim); }
+.form__consent a { color: var(--muted); }
+.form__done { display: flex; gap: 14px; font-size: 20px; line-height: 1.45; padding: 12px 4px; }
+
+@media (max-width: 900px) {
+  .hero { padding: 16px 0 40px; }
+  .hero .hero__img { margin-top: 28px; border-radius: 20px; }
+  .layout { grid-template-columns: minmax(0,1fr); gap: 40px; }
+  .toc { position: static; padding: 16px 20px; border-radius: 16px; background: var(--plate); }
+  .toc summary { margin: 0; min-height: 32px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+  .toc summary::after { content: ''; width: 10px; height: 10px; margin-right: 6px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: translateY(-3px) rotate(45deg); }
+  .toc[open] summary::after { transform: translateY(3px) rotate(225deg); }
+  .toc ol { margin-top: 10px; }
+  .toc a { padding: 10px 0 10px 16px; font-size: 16px; }
+  .end__in { grid-template-columns: 1fr; gap: 36px; }
+  .end__logo { justify-content: flex-start; }
+}
+@media (max-width: 620px) {
+  body { font-size: 17px; }
+  .wrap { padding: 0 18px; }
+  .top { padding: 12px 0; }
+  .hero__lead, .step > p.lead { font-size: 19px; }
+  .step { padding-bottom: 64px; }
+  .slab { padding: 24px 20px; }
+  .calc__in { padding: 24px 20px 8px; gap: 16px 14px; }
+  .calc__out { padding: 20px 20px 26px; }
+  .calc__big { gap: 14px 32px; }
+  .pair, .swap, .tree__g { grid-template-columns: 1fr; }
+  .path ul { flex-direction: column; align-items: flex-start; gap: 22px; }
+  .path li + li::before { left: 18px; top: -17px; margin: 0; transform: rotate(135deg); }
+  th, td { padding: 12px 14px; }
+  .num td, .num th { padding: 11px 10px; font-size: 15px; }
+  .sheet table { min-width: 0; font-size: 14px; }
+  .sheet td, .sheet th { padding: 9px 5px; }
+  .sheet th:nth-child(1), .sheet td:nth-child(1), .sheet th:nth-child(5), .sheet td:nth-child(5) { display: none; }
+  /* Текстовые таблицы на телефоне складываются в карточки, числа остаются таблицей */
+  .stack thead { display: none; }
+  .stack tr { display: block; padding: 14px 16px; border-bottom: 1px solid var(--rule); }
+  .stack tr:last-child { border-bottom: 0; }
+  .stack td { display: block; padding: 0; border: 0; }
+  .stack td + td { margin-top: 6px; }
+  .stack td[data-l]::before { content: attr(data-l) ': '; color: var(--ink-2); font-weight: 400; }
+  .modal { width: 100%; max-width: 100%; margin: auto 0 0; max-height: 92svh; }
+  .modal__panel { border-radius: 24px 24px 0 0; }
+  .modal__head { padding: 22px 20px 0; }
+  .modal__t { font-size: 24px; }
+  .modal .form { padding: 14px 20px 24px; }
+  .input { height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><svg viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#05070D"/><g stroke="#3f66e6" stroke-width="58" stroke-linecap="round"><path d="M118 256h276M158.4 158.4l195.2 195.2M256 118v276M353.6 158.4L158.4 353.6"/></g></svg>at leads</a>
+    <a class="btn btn--small" href="#form">Записаться на разбор</a>
+  </header>
+
+  <section class="hero">
+    <h1>Как окупать рекламу <span>10Х</span></h1>
+    <p class="hero__lead">Обещал в роликах, держите. Восемь глав в том порядке, в котором я сам иду по проекту. Рекламный кабинет открываем только в шестой.</p>
+    <div class="hero__meta"><img src="assets/atai.jpg" alt="Атай Асанов" width="52" height="52"><div>Атай Асанов<span>Growth-маркетолог, основатель at&nbsp;leads</span></div></div>
+    <img class="hero__img" src="assets/gaid/kx-hero.webp" width="1536" height="660" alt="Десять стопок монет растут слева направо, последняя синяя">
+  </section>
+
+  <div class="layout">
+    <details class="toc" open>
+      <summary>Что внутри</summary>
+      <ol>
+        <li><a href="#s0">Что такое 10Х</a></li>
+        <li><a href="#s1">1. Экономика</a></li>
+        <li><a href="#s2">2. Причина покупки</a></li>
+        <li><a href="#s3">3. Оффер</a></li>
+        <li><a href="#s4">4. Путь до оплаты</a></li>
+        <li><a href="#s5">5. Креативы</a></li>
+        <li><a href="#s6">6. Запуск</a></li>
+        <li><a href="#s7">7. Аналитика</a></li>
+        <li><a href="#s8">8. Масштаб</a></li>
+        <li><a href="#check">Чек-лист</a></li>
+      </ol>
+    </details>
+
+    <main>
+      <section class="step" id="s0">
+        <h2 style="margin-top:0">Что такое 10Х</h2>
+        <p class="lead">Вложили в рекламу $1, получили $10 выручки. Это и есть 10Х.</p>
+        <p>Сразу скажу честно: я не обещаю, что после этого текста у вас будет 10Х. Зато вы посчитаете, сколько должна стоить заявка, чтобы получилось десять, и увидите, где эти деньги теряются сейчас.</p>
+        <p>И ещё одно. 10Х считаем по выручке. Продукт, команда и налоги сюда не входят, поэтому начинаем с экономики.</p>
+      </section>
+
+      <section class="step" id="s1">
+        <div class="step__n" aria-hidden="true">1</div>
+        <h2>Экономика</h2>
+        <p class="lead">Перед запуском нужны две цифры: сколько можно платить за заявку максимум и сколько, чтобы вышло 10Х.</p>
+        <h3>Потолок</h3>
+        <p>Возьмём продукт за $500. На всё, кроме рекламы, уходит $300, остаётся $200. Покупает каждый десятый. Делим 200 на 10 и получаем $20. Дороже платить за заявку нельзя.</p>
+        <div class="slab">
+          <p class="formula" style="margin:0;color:#fff">Остаётся с продажи ÷ заявок на одну оплату = <b>потолок</b></p>
+          <p>Остаётся с продажи: цена минус все расходы, кроме рекламы.</p>
+        </div>
+        <h3>Цена заявки для 10Х</h3>
+        <p>Тот же продукт. Чтобы с $500 выручки получить 10Х, на одного клиента можно потратить $50. Он приходит из десяти заявок, значит заявка должна стоить $5.</p>
+        <div class="slab">
+          <p class="formula" style="margin:0;color:#fff">Цена продукта ÷ 10 ÷ заявок на одну оплату = <b>заявка для 10Х</b></p>
+        </div>
+        <div class="tbl"><table class="num">
+          <thead><tr><th>Заявка</th><th>Клиент</th><th>Окупается</th><th>Вам</th></tr></thead>
+          <tbody>
+            <tr><td>$20</td><td>$200</td><td>2,5Х</td><td class="bad">$0</td></tr>
+            <tr><td>$10</td><td>$100</td><td>5Х</td><td>$100</td></tr>
+            <tr><td>$5</td><td>$50</td><td class="good">10Х</td><td class="good">$150</td></tr>
+          </tbody></table></div>
+        <p class="cap">Посмотрите на первую строку. Реклама вернула в два с половиной раза больше, а вы ничего не заработали.</p>
+
+        <h3>Посчитайте на своих цифрах</h3>
+        <form class="calc" id="calc" onsubmit="return false">
+          <div class="calc__in">
+            <div class="calc__t">Калькулятор <select id="cur" aria-label="Валюта"><option>$</option><option>₽</option><option>₸</option><option>€</option></select></div>
+            <label>Цена продукта<input id="price" inputmode="decimal" value="500" autocomplete="off"></label>
+            <label>Расходы на одну продажу без рекламы<input id="cost" inputmode="decimal" value="300" autocomplete="off"></label>
+            <label>Из скольких заявок выходит одна оплата<input id="per" inputmode="decimal" value="10" autocomplete="off"></label>
+            <label>Сколько платите за заявку сейчас<input id="cpl" inputmode="decimal" value="10" autocomplete="off"></label>
+          </div>
+          <div class="calc__out" aria-live="polite">
+            <div class="calc__big"><div>Потолок заявки<strong id="o1">$20</strong></div><div>Заявка для 10Х<strong id="o2">$5</strong></div><div>Сейчас<strong id="o3">5Х</strong></div></div>
+            <div class="ruler" id="ruler" aria-hidden="true"><i></i><u></u><b></b><s></s></div>
+            <p class="calc__v" id="verdict"></p>
+          </div>
+        </form>
+
+        <h3>Как дойти от 5Х до 10Х</h3>
+        <p>Самое очевидное: сбить цену заявки с $10 до $5. Получается не всегда, и на этом обычно застревают.</p>
+        <p>Есть второй путь. Оставьте заявку по $10, но сделайте так, чтобы покупал каждый пятый. Клиент снова стоит $50, и это те же 10Х. Рекламу при этом никто не трогал. Есть и третий: клиент покупает у вас ещё раз, и выручка растёт без новых расходов на рекламу.</p>
+        <p>Поэтому дальше почти весь гайд про то, что происходит до кабинета и после заявки.</p>
+        <p class="cap">Откуда взять свою конверсию: разделите заявки за последние два-три месяца на оплаты от этих же людей. Если от заявки до оплаты проходит месяц, свежие заявки не берите, они ещё не успели купить.</p>
+      </section>
+
+      <section class="step" id="s2">
+        <div class="step__n" aria-hidden="true">2</div>
+        <h2>Причина покупки</h2>
+        <p class="lead">В любом проекте я сначала разбираюсь, кто и почему покупает. Кабинет подождёт.</p>
+        <p>Один и тот же продукт берут по совершенно разным причинам. Возьмём школу английского. Один хочет переехать. Другой хочет пройти собеседование. Третий хочет путешествовать и не теряться в аэропорту. А четвёртая это мама, которая хочет помогать ребёнку с уроками.</p>
+        <p>Продукт один, причины четыре. Значит, и реклам нужно четыре. А школа показывает всем одно: «Английский с нуля до B2 за шесть месяцев».</p>
+        <div class="tbl"><table class="stack">
+          <thead><tr><th>Кто</th><th>Причина</th><th>О чём говорить в рекламе</th></tr></thead>
+          <tbody>
+            <tr><td>Переезжает</td><td data-l="Причина">Жить в другой стране</td><td data-l="В рекламе">Аренда, врач, банк: разговоры первого месяца</td></tr>
+            <tr><td>Меняет работу</td><td data-l="Причина">Пройти собеседование</td><td data-l="В рекламе">Вопросы интервью и репетиция ответов</td></tr>
+            <tr><td>Путешествует</td><td data-l="Причина">Не теряться в дороге</td><td data-l="В рекламе">Аэропорт, отель, кафе</td></tr>
+            <tr><td>Мама</td><td data-l="Причина">Помогать ребёнку с уроками</td><td data-l="В рекламе">Как объяснить тему из учебника за вечер</td></tr>
+          </tbody></table></div>
+
+        <h3>Где взять причины</h3>
+        <p>У клиентов. Позвоните десяти последним и задайте пять вопросов:</p>
+        <ol class="list">
+          <li>Что происходило, когда вы начали искать решение?</li>
+          <li>Что пробовали до нас и почему не подошло?</li>
+          <li>Почему купили именно у нас?</li>
+          <li>Что чуть не остановило перед оплатой?</li>
+          <li>Что изменилось после?</li>
+        </ol>
+        <p>Записывайте слово в слово. Ответ на третий вопрос часто и есть ваша следующая реклама. Четвёртый покажет, какое сомнение снять ещё до звонка.</p>
+
+        <h3>Посмотрите, что крутят другие</h3>
+        <p>В <a href="https://www.facebook.com/ads/library/" target="_blank" rel="noopener">Библиотеке рекламы Meta</a> видны действующие объявления любой компании. Вход в аккаунт не нужен.</p>
+        <figure class="shot">
+          <picture><source media="(max-width: 620px)" srcset="assets/gaid/biblioteka-m.webp" width="900" height="1130"><img src="assets/gaid/biblioteka-d.webp" width="1920" height="1450" loading="lazy" alt="Библиотека рекламы Meta: выбор страны, строка поиска и дата начала показа"></picture>
+          <figcaption>Скрин Библиотеки рекламы, 30 декабря 2026. Рекламодателей мы скрыли.</figcaption>
+        </figure>
+        <ol class="list">
+          <li>Выберите страну и «Все объявления».</li>
+          <li>Введите свой продукт словами покупателя или название конкурента.</li>
+          <li>Смотрите на дату «Показ начат». Если объявление крутят несколько месяцев, разберите его: что обещают, кому и чем подтверждают. Окупается ли оно, библиотека не покажет.</li>
+        </ol>
+      </section>
+
+      <section class="step" id="s3">
+        <div class="step__n" aria-hidden="true">3</div>
+        <h2>Оффер</h2>
+        <p class="lead">Оффер это результат, который хочет человек.</p>
+        <p>«Курс английского из 12 модулей с обратной связью куратора» это описание продукта. Двенадцать модулей никому не нужны. Человеку нужно пройти собеседование и получить работу.</p>
+        <div class="swap">
+          <div><small>Описание продукта</small><p>Курс английского из 12 модулей с обратной связью куратора</p></div>
+          <div><small>Оффер</small><p>Английский для собеседования: разбираем вопросы интервью и репетируем ваши ответы</p></div>
+        </div>
+        <h3>Простой тест</h3>
+        <ol class="list">
+          <li><b>Уберите из рекламы название продукта.</b> Поймёт человек, зачем ему покупать?</li>
+          <li><b>Теперь уберите логотип.</b> Сможет конкурент запустить эту рекламу от своего имени? Если да, оффера у вас пока нет.</li>
+        </ol>
+        <h3>Из чего собрать свой</h3>
+        <ul class="list">
+          <li>Для кого: одна причина покупки из прошлой главы.</li>
+          <li>Что человек получит или чему научится.</li>
+          <li>Как это происходит и сколько занимает.</li>
+          <li>Чем подтверждаете: пример работы, кейс, отзыв с разрешения клиента.</li>
+        </ul>
+      </section>
+
+      <section class="step" id="s4">
+        <div class="step__n" aria-hidden="true">4</div>
+        <h2>Путь до оплаты</h2>
+        <p class="lead">Здесь выручку можно удвоить, не трогая рекламу. Ниже покажу на цифрах.</p>
+        <p>Есть известная модель: готовы купить прямо сейчас примерно три процента рынка. За них бьются все, там самые дорогие клики. Им нужен короткий путь: реклама, заявка, звонок. Не надо их мучить.</p>
+        <p>Остальные видят вас впервые. Им сначала нужно получить пользу и разобраться.</p>
+        <div class="paths">
+          <div class="path"><p>Уже ищет решение</p><ul><li>Реклама</li><li>Заявка</li><li>Звонок</li></ul></div>
+          <div class="path"><p>Видит вас впервые</p><ul><li>Реклама</li><li class="hl">Разбор, видео или расчёт</li><li>Заявка</li><li>Звонок</li></ul></div>
+        </div>
+        <p>Кстати, вы сейчас как раз на втором пути. Этот гайд и есть шаг. Вы уже понимаете, как я думаю и как работаю, хотя мы ещё ни разу не разговаривали.</p>
+        <h3>Три правила</h3>
+        <ul class="list">
+          <li><b>Одна страница, одно действие.</b> На первом экране результат, который получит человек, и одна кнопка. На главную сайта с десятью пунктами меню трафик не ведите.</li>
+          <li><b>Реклама, страница и первые слова менеджера говорят одно и то же.</b> Реклама обещает одно, продавец рассказывает другое, и человек уходит.</li>
+          <li><b>Верните тех, кто пропал.</b> Оставил контакт и не записался, записался и не пришёл. Про них почти все забывают, а это самые тёплые люди. Напишите в тот же день и ещё раз через пару дней.</li>
+        </ul>
+        <h3>Сколько это в деньгах</h3>
+        <p>Бюджет $5 000, заявка по $10, чек $1 000. Рекламу вообще не трогаем, меняем только два шага после неё.</p>
+        <div class="tbl"><table class="num">
+          <thead><tr><th></th><th>Было</th><th>Стало</th></tr></thead>
+          <tbody>
+            <tr><td>Заявок</td><td>500</td><td>500</td></tr>
+            <tr><td>Доходят до звонка</td><td>30%</td><td>40%</td></tr>
+            <tr><td>Покупают после звонка</td><td>10%</td><td>15%</td></tr>
+            <tr><td>Продаж</td><td>15</td><td>30</td></tr>
+            <tr><td>Выручка</td><td>$15 000</td><td>$30 000</td></tr>
+            <tr><td>Окупаемость</td><td>3Х</td><td class="good">6Х</td></tr>
+          </tbody></table></div>
+        <p class="cap">Цифры условные, но близкие к тому, что я вижу в школах.</p>
+      </section>
+
+      <section class="step" id="s5">
+        <div class="step__n" aria-hidden="true">5</div>
+        <h2>Креативы</h2>
+        <p class="lead">Мне часто говорят: у нас реклама не работает. Я спрашиваю, сколько заходов протестировали. Три. Смотрю, а там три видео с одним и тем же смыслом.</p>
+        <p>Креатив стал новым таргетингом. Meta сама ищет людей по тому, что в рекламе. Если реклама одна для всех, алгоритм найдёт людей одного типа и быстро их исчерпает.</p>
+        <p>Поэтому тестируйте разные причины покупки. Под каждую сделайте несколько заходов:</p>
+        <div class="tbl"><table class="stack">
+          <thead><tr><th>Заход</th><th>Что показать</th><th>Пример для школы английского</th></tr></thead>
+          <tbody>
+            <tr><td>Проблема и решение</td><td>Ситуацию, в которой человек себя узнаёт</td><td data-l="Пример">Рекрутер переходит на английский, пауза</td></tr>
+            <tr><td>Результат</td><td>Что изменится</td><td data-l="Пример">Ученик отвечает на вопросы интервью</td></tr>
+            <tr><td>Основатель</td><td>Подход за минуту, как на звонке</td><td data-l="Пример">Почему мы начинаем с ответов, а грамматику берём по ходу</td></tr>
+            <tr><td>Разбор</td><td>Как вы решаете задачу</td><td data-l="Пример">Разбираем слабый ответ и собираем сильный</td></tr>
+            <tr><td>Доказательство</td><td>Кейс, отзыв, переписка</td><td data-l="Пример">Запись первого и десятого занятия</td></tr>
+          </tbody></table></div>
+        <p>И про съёмку. Сначала мысль, которую человек должен унести, потом форма. Простая картинка с сильным смыслом часто обгоняет дорогой ролик без смысла.</p>
+
+        <h3>За что Meta отклоняет</h3>
+        <p>Рекламу проверяет в основном автомат. Вот три формулировки, на которых он может споткнуться:</p>
+        <div class="tbl"><table class="stack">
+          <thead><tr><th>Рискованно</th><th>Почему</th><th>Как сказать</th></tr></thead>
+          <tbody>
+            <tr><td class="bad">«300 тысяч в месяц за два часа в день»</td><td data-l="Почему">Нереальный доход за минимум усилий</td><td data-l="Как сказать">Чему научится человек и за какой срок</td></tr>
+            <tr><td class="bad">«Трудоустройство гарантируем»</td><td data-l="Почему">Гарантия работы</td><td data-l="Как сказать">Как вы помогаете с резюме и собеседованиями</td></tr>
+            <tr><td class="bad">«У вас диабет?»</td><td data-l="Почему">Намёк, что реклама знает о человеке личное</td><td data-l="Как сказать">«Новое лечение диабета»</td></tr>
+          </tbody></table></div>
+        <p class="cap">Источники: правила Meta о <a href="https://transparency.meta.com/policies/community-standards/prohibited-commercial-practices/" target="_blank" rel="noopener">запрещённых коммерческих практиках</a> и <a href="https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/" target="_blank" rel="noopener">личных характеристиках</a>. Пункт о гарантии работы в правилах относится к вакансиям, но и в рекламе курсов такое обещание рискованно.</p>
+      </section>
+
+      <section class="step" id="s6">
+        <div class="step__n" aria-hidden="true">6</div>
+        <h2>Запуск</h2>
+        <p class="lead">И только теперь кабинет. Задача первого теста: понять, какой заход приводит оплаты.</p>
+        <div class="tree" role="img" aria-label="Структура теста: одна кампания, три группы объявлений, в каждой по одному креативу и свой бюджет">
+          <div class="tree__c">Кампания: одна цель, один продукт</div>
+          <div class="tree__g">
+            <div><b>Группа 1</b>Креатив «Проблема»<br>свой бюджет</div>
+            <div><b>Группа 2</b>Креатив «Основатель»<br>свой бюджет</div>
+            <div><b>Группа 3</b>Креатив «Разбор»<br>свой бюджет</div>
+          </div>
+        </div>
+        <ul class="list">
+          <li><b>Один креатив, одна группа, свой бюджет.</b> Так каждый заход получит деньги на проверку. Сложите всё в одну группу, и Meta обычно быстро отдаст почти весь бюджет одному объявлению.</li>
+          <li><b>Широкая аудитория.</b> Страна, возраст, язык. Остальное сделает креатив.</li>
+          <li><b>Улучшения Advantage+ выключаю полностью.</b> Музыка, наложение текста, варианты текста, перевод. Они творят дичь с креативом, и вы уже не знаете, что увидел человек.</li>
+          <li><b>Объявления нескольких рекламодателей тоже выключаю.</b></li>
+          <li><b>Названия латиницей.</b> Они попадут в ссылку, а потом в таблицу заявок.</li>
+        </ul>
+        <h3>Строка для ссылки</h3>
+        <p>Вставьте в поле «Параметры URL» на уровне объявления. Meta сама подставит названия.</p>
+        <div class="code"><code id="utm">utm_source=meta&amp;utm_medium=cpc&amp;utm_campaign={{campaign.name}}&amp;utm_term={{adset.name}}&amp;utm_content={{ad.name}}</code><button type="button" id="copy">Скопировать</button></div>
+        <h3>Сколько закладывать на тест</h3>
+        <p>Если покупает каждый десятый, дайте каждому заходу 20–30 заявок. При $10 за заявку это $200–300 на заход.</p>
+        <p>Раньше выводы не делайте. По десяти заявкам нормальная реклама не принесёт ни одной оплаты примерно в 35 случаях из 100. По тридцати таких случаев около четырёх.</p>
+      </section>
+
+      <section class="step" id="s7">
+        <div class="step__n" aria-hidden="true">7</div>
+        <h2>Аналитика</h2>
+        <p class="lead">Пример, который я показываю почти на каждом разборе. Две рекламы.</p>
+        <p>Первая приводит сто заявок по $1. Купил один человек. Вторая приводит всего десять заявок, но по $5. Купил тоже один.</p>
+        <p>По цене заявки первая в пять раз выгоднее. Большинство выключит вторую, она же «дорогая». А теперь посчитаем до оплаты.</p>
+        <div class="tbl"><table class="num">
+          <thead><tr><th></th><th>Реклама А</th><th>Реклама Б</th></tr></thead>
+          <tbody>
+            <tr><td>Цена заявки</td><td>$1</td><td>$5</td></tr>
+            <tr><td>Заявок</td><td>100</td><td>10</td></tr>
+            <tr><td>Потрачено</td><td>$100</td><td>$50</td></tr>
+            <tr><td>Выручка с одной оплаты</td><td>$500</td><td>$500</td></tr>
+            <tr><td>Окупаемость</td><td>5Х</td><td class="good">10Х</td></tr>
+          </tbody></table></div>
+        <p>Те самые 10Х дала «дорогая» реклама. И менеджер ради этого клиента сделал десять звонков, а ради первого сто.</p>
+
+        <h3>Как это увидеть у себя</h3>
+        <p>CRM для старта не обязательна. Хватит таблицы, где в одной строке стоят заявка, объявление и оплата.</p>
+        <div class="tbl sheet"><table>
+          <thead><tr><th>Дата</th><th>Имя</th><th>utm_content</th><th>Подходит</th><th>Звонок</th><th>Оплата</th></tr></thead>
+          <tbody>
+            <tr><td>12.01</td><td>Марина</td><td>eng_interview_founder</td><td>да</td><td>был</td><td class="good">$500</td></tr>
+            <tr><td>12.01</td><td>Олег</td><td>eng_travel_result</td><td>нет</td><td></td><td></td></tr>
+            <tr><td>13.01</td><td>Дина</td><td>eng_interview_review</td><td>да</td><td>был</td><td>думает</td></tr>
+            <tr><td>13.01</td><td>Тимур</td><td>eng_interview_founder</td><td>да</td><td>не пришёл</td><td></td></tr>
+          </tbody></table></div>
+        <p class="cap">Пример таблицы. Имена и суммы условные.</p>
+
+        <h3>Когда решать</h3>
+        <p>Примерно через две недели я смотрю на подходящие заявки: сколько их у каждой рекламы и как они двигаются к оплате. Когда накопятся оплаты, сравните каждую рекламу с двумя цифрами из первой главы.</p>
+        <ul class="list">
+          <li><b>Заявка дороже потолка.</b> Останавливайте.</li>
+          <li><b>Между потолком и 10Х.</b> Реклама в плюсе. Ищите, что поправить в оффере и на пути до оплаты.</li>
+          <li><b>Вышли на 10Х.</b> Добавляйте бюджет, но сначала прочитайте последнюю главу.</li>
+        </ul>
+      </section>
+
+      <section class="step" id="s8">
+        <div class="step__n" aria-hidden="true">8</div>
+        <h2>Масштаб</h2>
+        <p class="lead">Реклама окупается, вы удваиваете бюджет. Через пару недель заявки дорожают, и начинается паника.</p>
+        <p>Вы показываете рекламу одним и тем же людям, и они заканчиваются. У каждого сегмента есть предел.</p>
+        <p>Будьте готовы, что на большом бюджете окупаемость снижается. Это нормально. Поэтому перед каждым повышением ответьте на один вопрос: кому вы покажете рекламу дальше?</p>
+        <p>Нет ответа, возвращайтесь ко второй главе и берите следующую причину покупки. Под неё нужны:</p>
+        <ol class="list">
+          <li>Свой оффер.</li>
+          <li>Свои заходы, минимум три.</li>
+          <li>Своя экономика: потолок и цена заявки для 10Х.</li>
+        </ol>
+      </section>
+
+      <section class="step" id="check">
+        <h2 style="margin-top:0">Проверьте себя перед запуском</h2>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Знаю потолок цены заявки</span></label></li>
+          <li><label><input type="checkbox"><span>Знаю, сколько должна стоить заявка для 10Х</span></label></li>
+          <li><label><input type="checkbox"><span>Поговорил с десятью клиентами и записал их слова</span></label></li>
+          <li><label><input type="checkbox"><span>Оффер прошёл оба теста</span></label></li>
+          <li><label><input type="checkbox"><span>На странице один результат и одна кнопка</span></label></li>
+          <li><label><input type="checkbox"><span>Менеджер знает, что обещает реклама</span></label></li>
+          <li><label><input type="checkbox"><span>Есть минимум три разных захода</span></label></li>
+          <li><label><input type="checkbox"><span>У каждого креатива своя группа и свой бюджет</span></label></li>
+          <li><label><input type="checkbox"><span>Вижу в таблице, какая реклама привела оплату</span></label></li>
+          <li><label><input type="checkbox"><span>Решил, кто пишет тем, кто пропал</span></label></li>
+        </ul>
+        <p class="cap">Расчёты в гайде условные, повторите их на своих цифрах.</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<section class="end">
+  <div class="wrap end__in">
+    <div>
+      <h2>Посчитаем 10Х на ваших цифрах</h2>
+      <p>На разборе посмотрим вашу экономику, найдём, где теряются люди на пути к оплате, и решим, что проверять первым. 40 минут со мной в Zoom, после созвона пришлю запись и персональный аудит. Если увижу, что помочь не смогу, так и скажу.</p>
+      <a class="btn btn--white" href="#form">Записаться на разбор<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="end__logo" role="img" aria-label="Логотип at leads"><svg viewBox="70 70 372 372" aria-hidden="true"><g stroke="#3f66e6" stroke-width="58" stroke-linecap="round"><path d="M118 256h276M158.4 158.4l195.2 195.2M256 118v276M353.6 158.4L158.4 353.6"/></g></svg><span aria-hidden="true">at leads</span></div>
+  </div>
+</section>
+<footer class="foot"><div class="wrap"><a href="/">at leads</a><a href="privacy.html">Политика обработки данных</a></div></footer>
+
+<dialog class="modal" id="lead-modal" aria-labelledby="modal-t">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <div>
+        <p class="modal__t" id="modal-t">Запись на разбор</p>
+        <p class="modal__sub">40&nbsp;минут с Атаем, основателем at&nbsp;leads.</p>
+      </div>
+      <button class="modal__x" type="button" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <form class="form" id="lead" name="lead" method="POST" action="https://script.google.com/macros/s/AKfycby7v8TAu1KKwP-l9yCbSn2w6aFMQ8oh3Zg4FeasAY5yVMRxGPu_FlqTe-gwi8e3IQMX/exec" novalidate>
+        <p hidden><label>Не заполняйте это поле: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" name="page">
+        <input type="hidden" name="landing">
+        <input type="hidden" name="referrer">
+        <input type="hidden" name="utm_source">
+        <input type="hidden" name="utm_medium">
+        <input type="hidden" name="utm_campaign">
+        <input type="hidden" name="utm_content">
+        <input type="hidden" name="utm_term">
+        <input type="hidden" name="fbclid">
+        <input type="hidden" name="gclid">
+        <input type="hidden" name="sphere">
+        <input type="hidden" name="request">
+        <input type="hidden" name="budget">
+        <div class="form__body">
+          <div class="quiz" id="quiz" hidden></div>
+          <div class="quiz__contacts">
+            <label class="field"><span>Имя</span><input class="input" name="name" autocomplete="name" required placeholder="Как к вам обращаться"></label>
+            <label class="field"><span>Номер WhatsApp</span><input class="input" name="contact" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7 900 000 00 00"></label>
+            <label class="field"><span>Сайт или соцсети проекта <i>(необязательно)</i></span><input class="input" data-site autocomplete="off" autocapitalize="none" placeholder="Ссылка или @username"></label>
+            <label class="consent"><input type="checkbox" name="consent" required><i><svg><use href="#i-check"/></svg></i>Я согласен на обработку персональных данных</label>
+            <a class="btn btn--wa" data-wa-send href="https://wa.me/996555525572" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.9 21.1l4.5-1.2A9.2 9.2 0 1 0 12 2.8z"/><path fill="currentColor" d="M8.7 7.5c.2-.4.5-.4.7-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.6 2 2.6 2.5.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.4 0 .3 0 1.2-.6 1.7-.6.5-1.4.8-2.3.6-1.9-.4-4.6-2.6-5.5-4.6-.6-1.3-.3-2.4.2-3.1z"/></svg>Продолжить в WhatsApp</a>
+            <p class="form__consent">Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="privacy.html" target="_blank" rel="noopener">политикой обработки данных</a>.</p>
+            <button class="quiz__prev" type="button" data-prev hidden>← Назад</button>
+          </div>
+        </div>
+        <div class="form__done" hidden><span class="pill__dot"></span><div><p>Заявка у нас. Сообщение для WhatsApp готово: осталось нажать «Отправить» в чате.</p><a class="btn btn--wa" data-wa-link href="https://wa.me/996555525572" rel="noopener" style="margin-top:20px"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.9 21.1l4.5-1.2A9.2 9.2 0 1 0 12 2.8z"/><path fill="currentColor" d="M8.7 7.5c.2-.4.5-.4.7-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.6 2 2.6 2.5.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.4 0 .3 0 1.2-.6 1.7-.6.5-1.4.8-2.3.6-1.9-.4-4.6-2.6-5.5-4.6-.6-1.3-.3-2.4.2-3.1z"/></svg>Открыть WhatsApp</a></div></div>
+      </form>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var m = $('lead-modal');
+  document.querySelectorAll('a[href="#form"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); m.showModal(); }); });
+  m.querySelector('.modal__x').addEventListener('click', function () { m.close(); });
+  m.addEventListener('click', function (e) { if (e.target === m) m.close(); });
+
+  /* Калькулятор */
+  var num = function (id) { return parseFloat($(id).value.replace(/[\s ]/g, '').replace(',', '.')); };
+  function money(v) {
+    var c = $('cur').value, a = Math.abs(v), s = a.toLocaleString('ru-RU', { maximumFractionDigits: a < 100 ? 2 : 0 });
+    return (v < 0 ? '−' : '') + (c === '$' || c === '€' ? c + s : s + ' ' + c);
+  }
+  function calc() {
+    var price = num('price'), cost = num('cost'), per = num('per'), cpl = num('cpl'), left = price - cost, r = $('ruler'), t;
+    r.hidden = true;
+    if (!(price > 0) || !(cost >= 0) || !(per >= 1)) { $('o3').textContent = $('o1').textContent = $('o2').textContent = '…'; $('verdict').textContent = 'Заполните цену, расходы и число заявок на одну оплату (от 1).'; return; }
+    if (left <= 0) { $('o3').textContent = '…'; $('o1').textContent = $('o2').textContent = money(0); $('verdict').textContent = 'Продукт убыточен ещё до рекламы. Сначала поднимите цену или сократите расходы.'; return; }
+    var cap = left / per, ten = price / 10 / per, dash = '…';
+    $('o1').textContent = money(cap); $('o2').textContent = money(ten); $('o3').textContent = dash;
+    if (!(cpl > 0)) { $('verdict').textContent = 'Впишите текущую цену заявки, чтобы увидеть свою окупаемость.'; return; }
+    var rest = left - cpl * per, x10 = price / (cpl * per), max = Math.max(cap, cpl, ten) * 1.25, x = cpl / max * 100;
+    var rx = x10.toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + 'Х';
+    $('o3').textContent = rx;
+    r.hidden = false; r.classList.toggle('over', rest < 0);
+    r.children[0].style.width = Math.min(x, cap / max * 100) + '%'; r.children[1].style.left = cap / max * 100 + '%'; r.children[2].style.left = x + '%'; r.children[3].style.left = ten / max * 100 + '%';
+    if (ten > cap) t = 'С такими расходами даже 10Х работает в минус. Сначала поднимите цену или сократите расходы.';
+    else if (rest < -0.005) t = 'Реклама окупается ' + rx + ', но заявка дороже потолка. Каждая продажа приносит убыток ' + money(-rest) + '.';
+    else if (rest < 0.005) t = 'Заявка ровно на потолке. Реклама окупается ' + rx + ', а вам не остаётся ничего.';
+    else if (x10 >= 9.995) t = 'Есть 10Х. С каждой продажи после рекламы остаётся ' + money(rest) + '.';
+    else t = 'С каждой продажи после рекламы остаётся ' + money(rest) + '. До 10Х: заявка по ' + money(ten) + (price / 10 / cpl >= 1.5 ? ' или одна оплата из ' + (price / 10 / cpl).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + ' заявок при нынешней цене.' : '.');
+    $('verdict').textContent = t;
+  }
+  $('calc').addEventListener('input', calc); calc();
+
+  $('copy').addEventListener('click', function () {
+    var b = this, ok = function () { b.textContent = 'Скопировано'; setTimeout(function () { b.textContent = 'Скопировать'; }, 2000); };
+    var sel = function () { var g = getSelection(), n = document.createRange(); n.selectNodeContents($('utm')); g.removeAllRanges(); g.addRange(n); b.textContent = 'Выделено, скопируйте'; };
+    if (navigator.clipboard) navigator.clipboard.writeText($('utm').textContent).then(ok, sel); else sel();
+  });
+
+  /* Оглавление */
+  var toc = document.querySelector('.toc'), links = toc.querySelectorAll('a');
+  if (matchMedia('(max-width: 900px)').matches) toc.open = false;
+  else toc.querySelector('summary').addEventListener('click', function (e) { e.preventDefault(); });
+  links.forEach(function (a) { a.addEventListener('click', function () { if (matchMedia('(max-width: 900px)').matches) toc.open = false; }); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); }); }, { rootMargin: '-20% 0px -70% 0px' });
+    document.querySelectorAll('.step').forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
