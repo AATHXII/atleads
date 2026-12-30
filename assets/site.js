@@ -89,6 +89,7 @@ var QUIZ = {
   '/nedvizhimost.html': quizSteps(['Застройщик', 'Строительная компания', 'Недвижимость в Дубае', 'Другое'],
     ['Нужно больше заявок', 'Заявки есть, сделок мало', 'Реклама не окупается', 'Запустить рекламу с нуля', OTHER], BUDGET_USD)
 };
+QUIZ['/target-na-rossiyu.html'] = QUIZ['/rf-target.html']; // гайд о таргете на Россию: те же вопросы, бюджет в рублях (30.12.2026)
 
 document.addEventListener('DOMContentLoaded', function () {
   /* Клик «Записаться на разбор» */
